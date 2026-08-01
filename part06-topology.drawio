@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net" modified="2026-08-01T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="part06-topology" name="Part 6 構成イメージ">
+    <mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Part 6 OSPFダイヤモンド 構成イメージ" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="820" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="part06-python-robot-repro.cml.yaml の接続関係とPython / Robot Frameworkの判定条件" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="72" width="820" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r1" value="R1&#xa;管理 192.168.10.141&#xa;Loopback0 10.255.0.1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="250" width="150" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="R2&#xa;管理 192.168.10.142&#xa;Loopback0 10.255.0.2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="120" width="150" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="R3&#xa;管理 192.168.10.143&#xa;Loopback0 10.255.0.3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="380" width="150" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="R4&#xa;管理 192.168.10.144&#xa;Loopback0 10.255.0.4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="680" y="250" width="150" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-r1-r2" value="主経路 / R1 Ethernet0/1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#1976d2;strokeWidth=4;endArrow=none;fontSize=11;" edge="1" parent="1" source="r1" target="r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-r2-r4" value="主経路" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#1976d2;strokeWidth=4;endArrow=none;fontSize=11;" edge="1" parent="1" source="r2" target="r4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-r1-r3" value="バックアップ / R1 Ethernet0/2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#d79b00;strokeWidth=3;dashed=1;endArrow=none;fontSize=11;" edge="1" parent="1" source="r1" target="r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-r3-r4" value="バックアップ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#d79b00;strokeWidth=3;dashed=1;endArrow=none;fontSize=11;" edge="1" parent="1" source="r3" target="r4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="conditions" value="コードが確認する主な条件&#xa;・R1の対象IF: Ethernet0/0, 0/1, 0/2, Loopback0 が up/up&#xa;・R1のNeighbor ID: 10.255.0.2 / 10.255.0.3 がFULL&#xa;・R2のNeighbor ID: 10.255.0.1 / 10.255.0.4 がFULL&#xa;・R1から10.255.0.4: OSPF metric 21, Ethernet0/1経由" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacing=14;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="580" width="750" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="reader-settings" value="インポート前に確認する値&#xa;・System Bridgeの管理ネットワーク&#xa;・IOL XEイメージ iol-xe-17-16-01a&#xa;・__NW_USER__ / __NW_PASS__ の置換&#xa;・devices.toml の接続先" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacing=14;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="870" y="250" width="240" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext" value="ext-conn-0&#xa;System Bridge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="500" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mgmt-switch" value="mgmt-switch-0&#xa;unmanaged switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="590" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mgmt-ports" value="R1-R4 Ethernet0/0&#xa;192.168.10.141 - 144 /24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="680" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-ext-switch" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;strokeColor=#666666;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="ext" target="mgmt-switch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-switch-mgmt" value="port1 - port4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;strokeColor=#666666;strokeWidth=2;endArrow=block;fontSize=11;" edge="1" parent="1" source="mgmt-switch" target="mgmt-ports">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

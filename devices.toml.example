@@ -1,0 +1,23 @@
+# Copy this file to a Git-ignored local inventory and replace the placeholders.
+# The published example contains no working credentials.
+
+[defaults]
+device_type = "cisco_ios"
+username = "replace-with-local-lab-username"
+password = "replace-with-local-lab-password"
+
+[[devices]]
+name = "R1"
+host = "192.168.10.141"
+
+[[devices]]
+name = "R2"
+host = "192.168.10.142"
+
+[[devices]]
+name = "R3"
+host = "192.168.10.143"
+
+[[devices]]
+name = "R4"
+host = "192.168.10.144"

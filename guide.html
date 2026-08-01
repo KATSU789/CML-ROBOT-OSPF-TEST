@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Part 6 公開用キットガイド</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #edf3fa;
+      --text: #172033;
+      --muted: #58657a;
+      --line: #cbd6e4;
+      --primary: #1767b0;
+      --primary-soft: #e2f0ff;
+      --ok: #16764a;
+      --ok-soft: #ddf5e9;
+      --warn: #8b5a00;
+      --warn-soft: #fff1cf;
+      --code: #111827;
+      --code-text: #e5edf8;
+      --shadow: 0 12px 30px rgba(35, 54, 82, 0.09);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101722;
+        --surface: #172131;
+        --surface-soft: #1d2a3c;
+        --text: #edf3fb;
+        --muted: #b6c1d0;
+        --line: #34465d;
+        --primary: #75baff;
+        --primary-soft: #183c5d;
+        --ok: #70d9a7;
+        --ok-soft: #173e31;
+        --warn: #ffd37a;
+        --warn-soft: #4a3714;
+        --code: #090e16;
+        --code-text: #e5edf8;
+        --shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: var(--primary); }
+
+    a:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    .hero {
+      padding: clamp(28px, 5vw, 54px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 95% 5%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 32%),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    h1, h2, h3 { line-height: 1.35; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); }
+    h2 { margin: 0 0 18px; font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+
+    .lead {
+      max-width: 800px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .status {
+      min-height: 118px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-soft);
+    }
+
+    .status strong { display: block; margin-bottom: 4px; }
+    .status span { color: var(--muted); font-size: 0.9rem; }
+    .status.ok { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); background: var(--ok-soft); }
+    .status.warn { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); background: var(--warn-soft); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 0;
+    }
+
+    nav a {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    section {
+      margin-top: 28px;
+      padding: clamp(22px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .note {
+      padding: 16px 18px;
+      border-left: 5px solid var(--warn);
+      border-radius: 12px;
+      background: var(--warn-soft);
+    }
+
+    .note strong { display: block; margin-bottom: 4px; }
+
+    .kit-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 22px;
+    }
+
+    .flow-item {
+      position: relative;
+      padding: 18px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-soft);
+    }
+
+    .flow-item:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -16px;
+      z-index: 2;
+      width: 20px;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+      transform: translateY(-50%);
+    }
+
+    .flow-no { color: var(--primary); font-size: 0.8rem; font-weight: 700; }
+    .flow-item p { margin: 7px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .flow-item.missing { border-style: dashed; border-color: var(--warn); background: var(--warn-soft); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .file-card, .step-card, .result-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-soft);
+    }
+
+    .file-card p, .step-card p, .result-card p { margin: 5px 0 0; color: var(--muted); }
+    .file-card code { overflow-wrap: anywhere; }
+
+    .tree {
+      margin: 18px 0 0;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--code);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .topology-wrap {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.1fr) minmax(260px, 0.9fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .topology {
+      width: 100%;
+      min-height: 300px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-soft);
+    }
+
+    .topology line { stroke: var(--line); stroke-width: 8; }
+    .topology line.primary { stroke: var(--primary); }
+    .topology line.backup { stroke: var(--warn); stroke-dasharray: 12 9; }
+    .topology circle { fill: var(--surface); stroke: var(--primary); stroke-width: 4; }
+    .topology text { fill: var(--text); font-family: sans-serif; font-size: 17px; font-weight: 700; text-anchor: middle; }
+    .topology .small { fill: var(--muted); font-size: 12px; font-weight: 500; }
+
+    .check-list { margin: 0; padding-left: 1.3rem; }
+    .check-list li + li { margin-top: 8px; }
+
+    .table-wrap { margin-top: 22px; overflow-x: auto; }
+    .settings-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    .settings-table th, .settings-table td { padding: 12px 14px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .settings-table th { background: var(--surface-soft); }
+    .settings-table td:last-child { color: var(--muted); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step-card { counter-increment: step; }
+    .step-card h3::before {
+      content: counter(step);
+      display: inline-grid;
+      width: 28px;
+      height: 28px;
+      margin-right: 8px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    pre {
+      margin: 14px 0 0;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--code);
+      color: var(--code-text);
+      overflow-x: auto;
+      font: 0.9rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .result-card a { font-weight: 700; }
+
+    .mini-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    footer { padding: 30px 4px 0; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 860px) {
+      .status-row, .results { grid-template-columns: 1fr; }
+      .kit-flow { grid-template-columns: 1fr; }
+      .flow-item:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -19px; transform: translateX(50%); }
+      .topology-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page { width: min(100% - 20px, 1120px); padding-top: 10px; }
+      .hero, section { border-radius: 16px; }
+      .grid, .steps { grid-template-columns: 1fr; }
+      .topology { min-height: 250px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">CODEX NETWORK TESTING / PART 6</p>
+      <h1>Pythonで判定し、Robot Frameworkで結果を残す</h1>
+      <p class="lead">このキットに含まれるCMLトポロジ、Python／Robotファイル、接続情報、実行手順、成功サンプルの読み方を1ページで確認できます。</p>
+
+      <div class="status-row" aria-label="公開キットの状態">
+        <div class="status ok">
+          <strong>コード一式</strong>
+          <span>Python、Robot Framework、単体テスト、依存定義を収録</span>
+        </div>
+        <div class="status ok">
+          <strong>成功サンプル</strong>
+          <span>Robot Framework生成物3ファイルだけを収録</span>
+        </div>
+        <div class="status ok">
+          <strong>CMLインポートYAML</strong>
+          <span>System Bridge、管理スイッチ、IOL XEのR1〜R4を収録</span>
+        </div>
+      </div>
+
+      <nav aria-label="ページ内メニュー">
+        <a href="#boundary">用途と前提</a>
+        <a href="#files">収録ファイル</a>
+        <a href="#topology">互換条件</a>
+        <a href="#setup">セットアップ</a>
+        <a href="#run">実行</a>
+        <a href="#samples">結果を見る</a>
+      </nav>
+    </header>
+
+    <section id="boundary">
+      <h2>このキットで再現できること</h2>
+      <div class="note">
+        <strong>CMLトポロジからRobot Frameworkの結果までを再現できます。</strong>
+        <a href="part06-python-robot-repro.cml.yaml">CMLインポートYAML</a>には認証情報の代わりに置換用トークンが入っています。ローカル作業用コピーでトークンをテスト環境用の値へ置き換えてからインポートします。
+      </div>
+
+      <div class="kit-flow" aria-label="実行までの流れ">
+        <div class="flow-item">
+          <span class="flow-no">キットに収録</span>
+          <h3>CMLトポロジYAML</h3>
+          <p>R1〜R4のOSPFダイヤモンドと管理接続</p>
+        </div>
+        <div class="flow-item">
+          <span class="flow-no">ローカル作成</span>
+          <h3>devices.toml</h3>
+          <p>管理アドレスとテスト環境の認証情報</p>
+        </div>
+        <div class="flow-item">
+          <span class="flow-no">Python</span>
+          <h3>network_checks.py</h3>
+          <p>接続、固定show、解析、合否判定</p>
+        </div>
+        <div class="flow-item">
+          <span class="flow-no">Robot Framework</span>
+          <h3>ospf_normalcy_python.robot</h3>
+          <p>4つのTest CaseからKeywordを呼ぶ</p>
+        </div>
+        <div class="flow-item">
+          <span class="flow-no">自動生成</span>
+          <h3>HTML / XML</h3>
+          <p>report、log、outputに結果を保存</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="files">
+      <h2>公開フォルダに入っているもの</h2>
+      <div class="grid">
+        <div class="file-card">
+          <h3><a href="part06-python-robot-repro.cml.yaml">part06-python-robot-repro.cml.yaml</a></h3>
+          <p>CMLへインポートする6ノード、9リンクの再現トポロジです。R1〜R4の初期設定には認証情報の置換用トークンが入っています。</p>
+        </div>
+        <div class="file-card">
+          <h3><a href="network_checks.py">network_checks.py</a></h3>
+          <p>Netmiko接続、許可済みshow、OSPF出力の解析、期待値比較、失敗理由をPythonで実装します。</p>
+        </div>
+        <div class="file-card">
+          <h3><a href="test_network_checks.py">test_network_checks.py</a></h3>
+          <p>機器へ接続せず、解析・境界値・例外処理を確認する8件の単体テストです。</p>
+        </div>
+        <div class="file-card">
+          <h3><a href="ospf_normalcy_python.robot">ospf_normalcy_python.robot</a></h3>
+          <p>Python Keywordを1件ずつ呼ぶ4つのTest Caseを定義します。</p>
+        </div>
+        <div class="file-card">
+          <h3><a href="requirements.txt">requirements.txt</a></h3>
+          <p>Robot Framework 7.4.2とNetmiko 4.7.0を固定します。</p>
+        </div>
+        <div class="file-card">
+          <h3><a href="devices.toml.example">devices.toml.example</a></h3>
+          <p>管理接続用インベントリのひな形です。実際の認証情報は入っていません。</p>
+        </div>
+        <div class="file-card">
+          <h3><a href="part06-topology.drawio">part06-topology.drawio</a></h3>
+          <p>OSPFダイヤモンド、管理アドレス例、判定条件を編集できる構成イメージです。CMLインポート用YAMLではありません。</p>
+        </div>
+        <div class="file-card">
+          <h3><a href="README.md">README.md</a></h3>
+          <p>最短のセットアップ、設定、dry-run、通常実行の手順です。</p>
+        </div>
+      </div>
+
+      <div class="tree" aria-label="ファイル構成">
+Git/<br>
+├── README.md<br>
+├── guide.html<br>
+├── part06-python-robot-repro.cml.yaml<br>
+├── part06-topology.drawio<br>
+├── devices.toml.example<br>
+├── network_checks.py<br>
+├── test_network_checks.py<br>
+├── ospf_normalcy_python.robot<br>
+├── requirements.txt<br>
+└── sample/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── log.html<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── output.xml<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── report.html
+      </div>
+    </section>
+
+    <section id="topology">
+      <h2>CMLトポロジの構成イメージとIP計画</h2>
+      <p><a href="part06-python-robot-repro.cml.yaml">CMLインポートYAML</a>は、<code>ext-conn-0</code>（System Bridge）から <code>mgmt-switch-0</code> を経由して、R1〜R4の<code>Ethernet0/0</code>へ管理接続します。次の図は同じYAMLのOSPFダイヤモンド部分を簡略化したものです。編集用ソースは <a href="part06-topology.drawio"><code>part06-topology.drawio</code></a> です。</p>
+
+      <div class="topology-wrap">
+        <svg class="topology" viewBox="0 0 560 330" role="img" aria-labelledby="topology-title topology-desc">
+          <title id="topology-title">Part 6が前提とするOSPFダイヤモンド</title>
+          <desc id="topology-desc">R1からR2を経由してR4へ至る主経路と、R3を経由するバックアップ経路</desc>
+          <line class="primary" x1="95" y1="165" x2="280" y2="75"></line>
+          <line class="primary" x1="280" y1="75" x2="465" y2="165"></line>
+          <line class="backup" x1="95" y1="165" x2="280" y2="255"></line>
+          <line class="backup" x1="280" y1="255" x2="465" y2="165"></line>
+          <circle cx="95" cy="165" r="44"></circle>
+          <circle cx="280" cy="75" r="44"></circle>
+          <circle cx="280" cy="255" r="44"></circle>
+          <circle cx="465" cy="165" r="44"></circle>
+          <text x="95" y="171">R1</text>
+          <text x="280" y="81">R2</text>
+          <text x="280" y="261">R3</text>
+          <text x="465" y="171">R4</text>
+          <text class="small" x="185" y="101">主経路</text>
+          <text class="small" x="372" y="101">metric 21</text>
+          <text class="small" x="185" y="244">バックアップ</text>
+          <text class="small" x="375" y="244">高コスト</text>
+        </svg>
+
+        <ul class="check-list">
+          <li>ルータ名は少なくとも <code>R1</code> と <code>R2</code> をインベントリから解決できること</li>
+          <li>R1の <code>Ethernet0/0</code>、<code>Ethernet0/1</code>、<code>Ethernet0/2</code>、<code>Loopback0</code> がup/upになること</li>
+          <li>R1のOSPF Neighbor IDが <code>10.255.0.2</code> と <code>10.255.0.3</code> でFULLになること</li>
+          <li>R2のOSPF Neighbor IDが <code>10.255.0.1</code> と <code>10.255.0.4</code> でFULLになること</li>
+          <li>R1から <code>10.255.0.4</code> へのOSPF経路がmetric 21、<code>Ethernet0/1</code> 経由になること</li>
+          <li>Robot Frameworkを動かす端末からR1とR2のSSH管理アドレスへ到達できること</li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table class="settings-table">
+          <thead>
+            <tr>
+              <th>対象</th>
+              <th>確認済みの値</th>
+              <th>扱い</th>
+              <th>読者が用意する設定</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R1</td>
+              <td>管理IP <code>192.168.10.141/24</code><br>Loopback0 / Router ID <code>10.255.0.1/32</code></td>
+              <td>管理IPはYAML初期値。Loopback / Router IDは判定条件</td>
+              <td>到達可能な管理IP、SSH認証、<code>cisco_ios</code>互換CLI</td>
+            </tr>
+            <tr>
+              <td>R2</td>
+              <td>管理IP <code>192.168.10.142/24</code><br>Loopback0 / Router ID <code>10.255.0.2/32</code></td>
+              <td>管理IPはYAML初期値。Router IDはR1のNeighbor判定に使用</td>
+              <td>到達可能な管理IP、SSH認証、R1・R4とのOSPF隣接</td>
+            </tr>
+            <tr>
+              <td>R3</td>
+              <td>管理IP <code>192.168.10.143/24</code><br>Loopback0 / Router ID <code>10.255.0.3/32</code></td>
+              <td>管理IPはYAML初期値。Router IDはR1のNeighbor判定に使用</td>
+              <td>R1・R4を結ぶバックアップ側OSPF経路</td>
+            </tr>
+            <tr>
+              <td>R4</td>
+              <td>管理IP <code>192.168.10.144/24</code><br>Loopback0 / Router ID <code>10.255.0.4/32</code></td>
+              <td>管理IPはYAML初期値。Loopback / Router IDは経路・Neighbor判定に使用</td>
+              <td>R2・R3とのOSPF隣接</td>
+            </tr>
+            <tr>
+              <td>R1-R2</td>
+              <td>R1 <code>10.0.12.1/30</code><br>R2 <code>10.0.12.2/30</code></td>
+              <td>主経路</td>
+              <td>両側でOSPF area 0を有効化</td>
+            </tr>
+            <tr>
+              <td>R1-R3</td>
+              <td>R1 <code>10.0.13.1/30</code><br>R3 <code>10.0.13.2/30</code></td>
+              <td>バックアップ経路、OSPF cost 100</td>
+              <td>両側でOSPF area 0を有効化</td>
+            </tr>
+            <tr>
+              <td>R2-R4</td>
+              <td>R2 <code>10.0.24.1/30</code><br>R4 <code>10.0.24.2/30</code></td>
+              <td>主経路</td>
+              <td>両側でOSPF area 0を有効化</td>
+            </tr>
+            <tr>
+              <td>R3-R4</td>
+              <td>R3 <code>10.0.34.1/30</code><br>R4 <code>10.0.34.2/30</code></td>
+              <td>バックアップ経路、OSPF cost 100</td>
+              <td>両側でOSPF area 0を有効化</td>
+            </tr>
+            <tr>
+              <td>R1の主経路</td>
+              <td><code>Ethernet0/1</code>、OSPF process 1、metric 21</td>
+              <td>Pythonコードが固定値で判定</td>
+              <td>R1-R2-R4経路がこの条件になるOSPF cost</td>
+            </tr>
+            <tr>
+              <td>R1のバックアップ</td>
+              <td><code>Ethernet0/2</code>でR3側へ接続</td>
+              <td>R1のup/up判定と構成上の予備経路</td>
+              <td>主経路より高いOSPF cost</td>
+            </tr>
+            <tr>
+              <td>管理接続</td>
+              <td><code>device_type = "cisco_ios"</code></td>
+              <td><code>devices.toml.example</code>の既定</td>
+              <td>System Bridge、IOL XEイメージ、置換したSSHユーザー名・パスワード</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note" style="margin-top: 20px;">
+        <strong>管理IPと認証情報は読者側の値です。</strong>
+        管理IPを変更した場合は <code>devices.toml</code> の <code>host</code> も合わせます。OSPF Router ID、metric、R1のインターフェイス名を変更する場合は、Pythonの判定条件と単体テストも同じ変更単位で見直します。
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>セットアップ</h2>
+      <div class="steps">
+        <div class="step-card">
+          <h3>YAMLの作業用コピーを作る</h3>
+          <p>公開YAMLを複製し、コピー内の <code>__NW_USER__</code> と <code>__NW_PASS__</code> をテスト環境専用の値へ置き換えます。作業用コピーはGitへ追加しません。</p>
+          <pre>cp part06-python-robot-repro.cml.yaml \
+  part06-python-robot-repro.local.cml.yaml</pre>
+        </div>
+        <div class="step-card">
+          <h3>CMLへインポートして起動する</h3>
+          <p>作業用YAMLをImport Labから読み込みます。System Bridge、管理IP、IOL XEイメージを確認し、R1〜R4がBOOTEDになるまで待ちます。</p>
+        </div>
+        <div class="step-card">
+          <h3>Python環境を作る</h3>
+          <p>Python 3.13とuvを使い、Robot Framework 7.4.2とNetmiko 4.7.0を入れます。</p>
+          <pre>uv venv .venv --python 3.13
+uv pip install --python .venv/bin/python -r requirements.txt</pre>
+        </div>
+        <div class="step-card">
+          <h3>devices.tomlを作る</h3>
+          <p>例を複製し、YAMLで設定した管理IPと認証情報へ合わせます。認証情報は実行時の環境変数でも上書きできます。</p>
+          <pre>cp devices.toml.example devices.toml</pre>
+        </div>
+      </div>
+
+      <pre>[defaults]
+device_type = "cisco_ios"
+username = "replace-with-local-lab-username"
+password = "replace-with-local-lab-password"
+
+[[devices]]
+name = "R1"
+host = "192.168.10.141"</pre>
+      <p><strong>注意:</strong> <code>devices.toml</code> には認証情報が入るため、Gitへ追加しません。管理アドレスは読者側のテスト環境に合わせて変更できますが、Python内で固定したOSPF Router ID、metric、インターフェイス名は互換条件として残ります。</p>
+    </section>
+
+    <section id="run">
+      <h2>テストを実行する</h2>
+      <div class="grid">
+        <div class="file-card">
+          <span class="mini-label">機器接続なし</span>
+          <h3>Python単体テスト</h3>
+          <p>解析、期待値比較、境界値、秘密情報を出さない例外処理を確認します。</p>
+          <pre>.venv/bin/python -m unittest -v test_network_checks.py</pre>
+        </div>
+        <div class="file-card">
+          <span class="mini-label">機器接続なし</span>
+          <h3>Robot Framework dry-run</h3>
+          <p>Libraryの読み込み、Keyword名、引数、Robot構文を確認します。Python Keywordの判定は実行しません。</p>
+          <pre>.venv/bin/robot --dryrun \
+  --variable INVENTORY:${PWD}/devices.toml \
+  --outputdir results \
+  ospf_normalcy_python.robot</pre>
+        </div>
+        <div class="file-card">
+          <span class="mini-label">公開面の確認</span>
+          <h3>Libdoc</h3>
+          <p>Python Libraryから、Robot Frameworkへ公開された4つのKeywordを確認します。</p>
+          <pre>.venv/bin/libdoc \
+  "network_checks.py::${PWD}/devices.toml" \
+  NetworkChecks.html</pre>
+        </div>
+      </div>
+
+      <div class="file-card" style="margin-top: 14px;">
+        <span class="mini-label">互換CMLラボが必要</span>
+        <h3>通常実行</h3>
+        <p>R1とR2へSSH接続し、固定showを実行してPythonで合否を決めます。認証情報を環境変数で渡す例です。</p>
+        <pre>NW_USER="&lt;テスト環境のユーザー名&gt;" \
+NW_PASS="&lt;テスト環境のパスワード&gt;" \
+  .venv/bin/robot \
+  --variable INVENTORY:${PWD}/devices.toml \
+  --outputdir results \
+  ospf_normalcy_python.robot</pre>
+        <p>例外がなければTest CaseはPASS、期待条件に一致しなければFAILになります。結果は <code>results/</code> に生成されます。</p>
+      </div>
+    </section>
+
+    <section id="samples">
+      <h2>成功した結果を確認する</h2>
+      <p>このCML YAMLと公開コードの組み合わせでは、Python単体テスト8件、Libdocの公開Keyword 4件、dry-run 4 tests、CML通常実行4 testsがすべてPASSすることを確認しています。<code>sample/</code> には、同じ4つのTest Caseが成功した公開用のRobot Framework生成例だけがあります。サンプル内のR1管理IPは <code>192.168.10.41</code>、付属YAMLでは <code>192.168.10.141</code> です。自分の実行結果では、<code>devices.toml</code> に設定した管理IPが記録されます。</p>
+      <div class="results">
+        <div class="result-card">
+          <span class="mini-label">一覧</span>
+          <h3><a href="sample/report.html">report.html を開く</a></h3>
+          <p>4つのTest CaseがPASSしたことを一覧で確認します。</p>
+        </div>
+        <div class="result-card">
+          <span class="mini-label">詳細</span>
+          <h3><a href="sample/log.html">log.html を開く</a></h3>
+          <p>Keyword、固定show、出力、Pythonの判定要約を展開して確認します。</p>
+        </div>
+        <div class="result-card">
+          <span class="mini-label">機械可読</span>
+          <h3><a href="sample/output.xml">output.xml を開く</a></h3>
+          <p>同じ実行結果をXMLとして確認します。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      このガイドはローカルファイルだけで表示できます。外部スクリプト、外部フォント、ネットワーク通信は使用しません。
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot Framework (sanitized sample)" generated="2026-07-25T10:24:01.869040" rpa="false" schemaversion="5">
+<suite id="s1" name="Ospf Normalcy Python" source="ospf_normalcy_python.robot">
+<test id="s1-t1" name="R1 使用中インターフェイスが up/up" line="9">
+<kw name="R1 Interfaces Should Be Up" owner="network_checks">
+<msg time="2026-07-25T10:24:09.471362" level="INFO">device: R1
+command: show ip interface brief
+
+Interface              IP-Address      OK? Method Status                Protocol
+Ethernet0/0            192.168.10.41   YES NVRAM  up                    up      
+Ethernet0/1            10.0.12.1       YES NVRAM  up                    up      
+Ethernet0/2            10.0.13.1       YES NVRAM  up                    up      
+Ethernet0/3            unassigned      YES NVRAM  administratively down down    
+Loopback0              10.255.0.1      YES NVRAM  up                    up      </msg>
+<msg time="2026-07-25T10:24:09.471704" level="INFO">assertion: PASS
+up/up対象=['Ethernet0/0', 'Ethernet0/1', 'Ethernet0/2', 'Loopback0']</msg>
+<doc>R1の使用中インターフェイスがup/upであることを確認する。</doc>
+<status status="PASS" start="2026-07-25T10:24:01.986586" elapsed="7.485363"/>
+</kw>
+<status status="PASS" start="2026-07-25T10:24:01.985757" elapsed="7.486715"/>
+</test>
+<test id="s1-t2" name="R1 OSPF 隣接が 2つとも FULL" line="12">
+<kw name="R1 OSPF Neighbors Should Be Full" owner="network_checks">
+<msg time="2026-07-25T10:24:12.889525" level="INFO">device: R1
+command: show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.255.0.3        1   FULL/DR         00:00:32    10.0.13.2       Ethernet0/2
+10.255.0.2        1   FULL/DR         00:00:33    10.0.12.2       Ethernet0/1</msg>
+<msg time="2026-07-25T10:24:12.889686" level="INFO">assertion: PASS
+FULL Neighbor ID=['10.255.0.2', '10.255.0.3']</msg>
+<doc>R1のR2/R3隣接がFULLであることを確認する。</doc>
+<status status="PASS" start="2026-07-25T10:24:09.473881" elapsed="3.415936"/>
+</kw>
+<status status="PASS" start="2026-07-25T10:24:09.472944" elapsed="3.417293"/>
+</test>
+<test id="s1-t3" name="R1 から R4 への主経路が R2 経由" line="15">
+<kw name="R1 Route To R4 Should Use R2" owner="network_checks">
+<msg time="2026-07-25T10:24:19.623571" level="INFO">device: R1
+command: show ip route 10.255.0.4
+
+Routing entry for 10.255.0.4/32
+  Known via "ospf 1", distance 110, metric 21, type intra area
+  Last update from 10.0.12.2 on Ethernet0/1, 12:44:25 ago
+  Routing Descriptor Blocks:
+  * 10.0.12.2, from 10.255.0.4, 12:44:25 ago, via Ethernet0/1
+      Route metric is 21, traffic share count is 1</msg>
+<msg time="2026-07-25T10:24:19.624345" level="INFO">assertion: PASS
+protocol=ospf 1, metric=21, outgoing_interface=Ethernet0/1</msg>
+<doc>R1からR4への主経路がmetric 21、Ethernet0/1であることを確認する。</doc>
+<status status="PASS" start="2026-07-25T10:24:12.891833" elapsed="6.732660"/>
+</kw>
+<status status="PASS" start="2026-07-25T10:24:12.890630" elapsed="6.734187"/>
+</test>
+<test id="s1-t4" name="R2 OSPF 隣接が 2つとも FULL" line="18">
+<kw name="R2 OSPF Neighbors Should Be Full" owner="network_checks">
+<msg time="2026-07-25T10:24:21.282108" level="INFO">device: R2
+command: show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.255.0.4        1   FULL/DR         00:00:39    10.0.24.2       Ethernet0/2
+10.255.0.1        1   FULL/BDR        00:00:37    10.0.12.1       Ethernet0/1</msg>
+<msg time="2026-07-25T10:24:21.282170" level="INFO">assertion: PASS
+FULL Neighbor ID=['10.255.0.1', '10.255.0.4']</msg>
+<doc>R2のR1/R4隣接がFULLであることを確認する。</doc>
+<status status="PASS" start="2026-07-25T10:24:19.626467" elapsed="1.655742"/>
+</kw>
+<status status="PASS" start="2026-07-25T10:24:19.625225" elapsed="1.657082"/>
+</test>
+<doc>Part 6: Python Keywordを呼び、Robot FrameworkのHTML証跡を生成する。</doc>
+<status status="PASS" start="2026-07-25T10:24:01.870174" elapsed="19.412376"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Ospf Normalcy Python" id="s1" pass="4" fail="0" skip="0">Ospf Normalcy Python</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
