@@ -317,89 +317,81 @@
 <body>
   <main class="page">
     <header class="hero">
-      <p class="eyebrow">CODEX NETWORK TESTING / PART 6</p>
-      <h1>Pythonで判定し、Robot Frameworkで結果を残す</h1>
-      <p class="lead">このキットに含まれるCMLトポロジ、Python／Robotファイル、接続情報、実行手順、成功サンプルの読み方を1ページで確認できます。</p>
+      <p class="eyebrow">CML / ROBOT FRAMEWORK / PART 6</p>
+      <h1>CMLへ取り込み、Robotスイートを実行する</h1>
+      <p class="lead">公開YAMLを安全なローカルコピーへ編集し、CMLで起動して、Robot Frameworkの結果を開くまでの手順を1ページで確認できます。</p>
 
       <div class="status-row" aria-label="公開キットの状態">
         <div class="status ok">
-          <strong>コード一式</strong>
-          <span>Python、Robot Framework、単体テスト、依存定義を収録</span>
+          <strong>ローカルYAML</strong>
+          <span>認証情報はGit管理外のコピーだけに設定</span>
         </div>
         <div class="status ok">
-          <strong>成功サンプル</strong>
-          <span>Robot Framework生成物3ファイルだけを収録</span>
+          <strong>CMLトポロジ</strong>
+          <span>System Bridge、管理スイッチ、R1〜R4をimport</span>
         </div>
         <div class="status ok">
-          <strong>CMLインポートYAML</strong>
-          <span>System Bridge、管理スイッチ、IOL XEのR1〜R4を収録</span>
+          <strong>Robot実行</strong>
+          <span>ローカルinventoryから4つの確認項目を実行</span>
         </div>
       </div>
 
       <nav aria-label="ページ内メニュー">
-        <a href="#boundary">用途と前提</a>
-        <a href="#files">収録ファイル</a>
-        <a href="#topology">互換条件</a>
-        <a href="#setup">セットアップ</a>
-        <a href="#run">実行</a>
-        <a href="#samples">結果を見る</a>
+        <a href="#boundary">利用の流れ</a>
+        <a href="#files">使うファイル</a>
+        <a href="#topology">IPと接続</a>
+        <a href="#setup">準備</a>
+        <a href="#run">Robot実行</a>
+        <a href="#samples">結果</a>
       </nav>
     </header>
 
     <section id="boundary">
-      <h2>このキットで再現できること</h2>
+      <h2>使い始めるまでの流れ</h2>
       <div class="note">
-        <strong>CMLトポロジからRobot Frameworkの結果までを再現できます。</strong>
-        <a href="part06-python-robot-repro.cml.yaml">CMLインポートYAML</a>には認証情報の代わりに置換用トークンが入っています。ローカル作業用コピーでトークンをテスト環境用の値へ置き換えてからインポートします。
+        <strong>認証情報は公開YAMLやGitへ入れません。</strong>
+        <a href="part06-python-robot-repro.cml.yaml">CMLインポートYAML</a>をローカル用ファイルへコピーし、そのコピーだけにテスト環境の認証情報を設定してからCMLへインポートします。
       </div>
 
       <div class="kit-flow" aria-label="実行までの流れ">
         <div class="flow-item">
-          <span class="flow-no">キットに収録</span>
-          <h3>CMLトポロジYAML</h3>
-          <p>R1〜R4のOSPFダイヤモンドと管理接続</p>
+          <span class="flow-no">1</span>
+          <h3>YAMLを複製</h3>
+          <p>Git管理外のローカル用YAMLを作る</p>
         </div>
         <div class="flow-item">
-          <span class="flow-no">ローカル作成</span>
-          <h3>devices.toml</h3>
-          <p>管理アドレスとテスト環境の認証情報</p>
+          <span class="flow-no">2</span>
+          <h3>CMLで起動</h3>
+          <p>import後にSystem Bridgeと管理IPを確認</p>
         </div>
         <div class="flow-item">
-          <span class="flow-no">Python</span>
-          <h3>network_checks.py</h3>
-          <p>接続、固定show、解析、合否判定</p>
+          <span class="flow-no">3</span>
+          <h3>inventoryを作成</h3>
+          <p>devices.tomlへ接続先と認証情報を設定</p>
         </div>
         <div class="flow-item">
-          <span class="flow-no">Robot Framework</span>
-          <h3>ospf_normalcy_python.robot</h3>
-          <p>4つのTest CaseからKeywordを呼ぶ</p>
+          <span class="flow-no">4</span>
+          <h3>Robotを実行</h3>
+          <p>ospf_normalcy_python.robotを実行</p>
         </div>
         <div class="flow-item">
-          <span class="flow-no">自動生成</span>
-          <h3>HTML / XML</h3>
-          <p>report、log、outputに結果を保存</p>
+          <span class="flow-no">5</span>
+          <h3>結果を開く</h3>
+          <p>resultsのreport、log、outputを確認</p>
         </div>
       </div>
     </section>
 
     <section id="files">
-      <h2>公開フォルダに入っているもの</h2>
+      <h2>操作で使うファイル</h2>
       <div class="grid">
         <div class="file-card">
           <h3><a href="part06-python-robot-repro.cml.yaml">part06-python-robot-repro.cml.yaml</a></h3>
           <p>CMLへインポートする6ノード、9リンクの再現トポロジです。R1〜R4の初期設定には認証情報の置換用トークンが入っています。</p>
         </div>
         <div class="file-card">
-          <h3><a href="network_checks.py">network_checks.py</a></h3>
-          <p>Netmiko接続、許可済みshow、OSPF出力の解析、期待値比較、失敗理由をPythonで実装します。</p>
-        </div>
-        <div class="file-card">
-          <h3><a href="test_network_checks.py">test_network_checks.py</a></h3>
-          <p>機器へ接続せず、解析・境界値・例外処理を確認する8件の単体テストです。</p>
-        </div>
-        <div class="file-card">
           <h3><a href="ospf_normalcy_python.robot">ospf_normalcy_python.robot</a></h3>
-          <p>Python Keywordを1件ずつ呼ぶ4つのTest Caseを定義します。</p>
+          <p>実行するRobotスイートです。R1とR2へ接続して4つの確認項目を実行します。</p>
         </div>
         <div class="file-card">
           <h3><a href="requirements.txt">requirements.txt</a></h3>
@@ -415,26 +407,12 @@
         </div>
         <div class="file-card">
           <h3><a href="README.md">README.md</a></h3>
-          <p>最短のセットアップ、設定、dry-run、通常実行の手順です。</p>
+          <p>YAML編集、CML import、inventory設定、Robot実行の短い手順です。</p>
         </div>
-      </div>
-
-      <div class="tree" aria-label="ファイル構成">
-Git/<br>
-├── .gitignore<br>
-├── README.md<br>
-├── guide.html<br>
-├── part06-python-robot-repro.cml.yaml<br>
-├── part06-topology.drawio<br>
-├── devices.toml.example<br>
-├── network_checks.py<br>
-├── test_network_checks.py<br>
-├── ospf_normalcy_python.robot<br>
-├── requirements.txt<br>
-└── sample/<br>
-&nbsp;&nbsp;&nbsp;&nbsp;├── log.html<br>
-&nbsp;&nbsp;&nbsp;&nbsp;├── output.xml<br>
-&nbsp;&nbsp;&nbsp;&nbsp;└── report.html
+        <div class="file-card">
+          <h3><a href="sample/report.html">sample/</a></h3>
+          <p>report、log、outputの表示例です。自分の実行結果はresultsフォルダへ保存されます。</p>
+        </div>
       </div>
     </section>
 
@@ -479,7 +457,7 @@ Git/<br>
           <thead>
             <tr>
               <th>対象</th>
-              <th>確認済みの値</th>
+              <th>付属YAMLの値</th>
               <th>扱い</th>
               <th>読者が用意する設定</th>
             </tr>
@@ -557,12 +535,12 @@ Git/<br>
 
       <div class="note" style="margin-top: 20px;">
         <strong>管理IPと認証情報は読者側の値です。</strong>
-        管理IPを変更した場合は <code>devices.toml</code> の <code>host</code> も合わせます。OSPF Router ID、metric、R1のインターフェイス名を変更する場合は、Pythonの判定条件と単体テストも同じ変更単位で見直します。
+        管理IPを変更した場合は <code>devices.toml</code> の <code>host</code> も合わせます。既存のRobotスイートをそのまま使う場合は、OSPF Router ID、metric、R1のインターフェイス名を変更しません。
       </div>
     </section>
 
     <section id="setup">
-      <h2>セットアップ</h2>
+      <h2>YAML、CML、inventoryを準備する</h2>
       <div class="steps">
         <div class="step-card">
           <h3>YAMLの作業用コピーを作る</h3>
@@ -575,7 +553,7 @@ Git/<br>
           <p>作業用YAMLをImport Labから読み込みます。System Bridge、管理IP、IOL XEイメージを確認し、R1〜R4がBOOTEDになるまで待ちます。</p>
         </div>
         <div class="step-card">
-          <h3>Python環境を作る</h3>
+          <h3>実行環境を作る</h3>
           <p>Python 3.13とuvを使い、Robot Framework 7.4.2とNetmiko 4.7.0を入れます。</p>
           <pre>uv venv .venv --python 3.13
 uv pip install --python .venv/bin/python -r requirements.txt</pre>
@@ -595,57 +573,31 @@ password = "replace-with-local-lab-password"
 [[devices]]
 name = "R1"
 host = "192.168.10.141"</pre>
-      <p><strong>注意:</strong> <code>devices.toml</code> には認証情報が入るため、Gitへ追加しません。管理アドレスは読者側のテスト環境に合わせて変更できますが、Python内で固定したOSPF Router ID、metric、インターフェイス名は互換条件として残ります。</p>
+      <p><strong>注意:</strong> <code>devices.toml</code> と認証情報を設定した作業用YAMLはGitへ追加しません。管理アドレスは自分のテスト環境へ合わせて変更できますが、既存のRobotスイートをそのまま使う場合はOSPF Router ID、metric、インターフェイス名を変更しません。</p>
     </section>
 
     <section id="run">
-      <h2>テストを実行する</h2>
-      <div class="grid">
-        <div class="file-card">
-          <span class="mini-label">機器接続なし</span>
-          <h3>Python単体テスト</h3>
-          <p>解析、期待値比較、境界値、秘密情報を出さない例外処理を確認します。</p>
-          <pre>.venv/bin/python -m unittest -v test_network_checks.py</pre>
-        </div>
-        <div class="file-card">
-          <span class="mini-label">機器接続なし</span>
-          <h3>Robot Framework dry-run</h3>
-          <p>Libraryの読み込み、Keyword名、引数、Robot構文を確認します。Python Keywordの判定は実行しません。</p>
-          <pre>.venv/bin/robot --dryrun \
+      <h2>Robotスイートを実行する</h2>
+      <div class="file-card">
+        <span class="mini-label">リポジトリのルートで実行</span>
+        <h3>devices.tomlを使う最短コマンド</h3>
+        <p>CMLラボを起動し、R1とR2へSSH接続できる状態で実行します。</p>
+        <pre>.venv/bin/robot \
   --outputdir results \
   ospf_normalcy_python.robot</pre>
-        </div>
-        <div class="file-card">
-          <span class="mini-label">公開面の確認</span>
-          <h3>Libdoc</h3>
-          <p>Python Libraryから、Robot Frameworkへ公開された4つのKeywordを確認します。</p>
-          <pre>.venv/bin/libdoc \
-  "network_checks.py::${PWD}/devices.toml" \
-  NetworkChecks.html</pre>
-        </div>
-      </div>
-
-      <div class="file-card" style="margin-top: 14px;">
-        <span class="mini-label">互換CMLラボが必要</span>
-        <h3>通常実行</h3>
-        <p>R1とR2へSSH接続し、固定showを実行してPythonで合否を決めます。認証情報を環境変数で渡す例です。</p>
-        <pre>NW_USER="&lt;テスト環境のユーザー名&gt;" \
-NW_PASS="&lt;テスト環境のパスワード&gt;" \
-  .venv/bin/robot \
-  --outputdir results \
-  ospf_normalcy_python.robot</pre>
-        <p>例外がなければTest CaseはPASS、期待条件に一致しなければFAILになります。結果は <code>results/</code> に生成されます。</p>
+        <p>認証情報をファイルへ書かない場合は、<code>NW_USER</code> と <code>NW_PASS</code> を実行環境へ設定して同じコマンドを実行します。認証情報をコマンド履歴やGitへ残さないように管理してください。</p>
+        <p>実行後は <code>results/report.html</code>、<code>results/log.html</code>、<code>results/output.xml</code> を開きます。<code>results/</code> はGit管理から除外されます。</p>
       </div>
     </section>
 
     <section id="samples">
-      <h2>成功した結果を確認する</h2>
-      <p>このCML YAMLと公開コードの組み合わせでは、Python単体テスト8件、Libdocの公開Keyword 4件、dry-run 4 tests、CML通常実行4 testsがすべてPASSすることを確認しています。<code>sample/</code> には、同じ4つのTest Caseが成功した公開用のRobot Framework生成例だけがあります。サンプル内のR1管理IPは <code>192.168.10.41</code>、付属YAMLでは <code>192.168.10.141</code> です。自分の実行結果では、<code>devices.toml</code> に設定した管理IPが記録されます。</p>
+      <h2>結果ファイルを開く</h2>
+      <p><code>sample/</code> の3ファイルで表示形式を確認できます。サンプル内のR1管理IPは <code>192.168.10.41</code>、付属YAMLでは <code>192.168.10.141</code> です。自分の実行結果には、<code>devices.toml</code> に設定した管理IPが記録されます。</p>
       <div class="results">
         <div class="result-card">
           <span class="mini-label">一覧</span>
           <h3><a href="sample/report.html">report.html を開く</a></h3>
-          <p>4つのTest CaseがPASSしたことを一覧で確認します。</p>
+          <p>4つの確認項目のPASS／FAILを一覧で確認します。</p>
         </div>
         <div class="result-card">
           <span class="mini-label">詳細</span>
@@ -655,7 +607,7 @@ NW_PASS="&lt;テスト環境のパスワード&gt;" \
         <div class="result-card">
           <span class="mini-label">機械可読</span>
           <h3><a href="sample/output.xml">output.xml を開く</a></h3>
-          <p>同じ実行結果をXMLとして確認します。</p>
+          <p>外部処理でも利用できるXML形式の結果です。</p>
         </div>
       </div>
     </section>
