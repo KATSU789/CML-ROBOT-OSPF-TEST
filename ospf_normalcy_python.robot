@@ -3,7 +3,7 @@ Documentation     Part 6: Python Keywordを呼び、Robot FrameworkのHTML証跡
 Library           network_checks.py    ${INVENTORY}
 
 *** Variables ***
-${INVENTORY}      ${CURDIR}/../part05/devices.toml
+${INVENTORY}      ${CURDIR}/devices.toml
 
 *** Test Cases ***
 R1 使用中インターフェイスが up/up

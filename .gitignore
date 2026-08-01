@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local inventory and credential-substituted CML copy
+devices.toml
+part06-python-robot-repro.local.cml.yaml
+
+# Locally generated Robot Framework and Libdoc output
+results/
+/log.html
+/output.xml
+/report.html
+/NetworkChecks.html
+/NetworkChecks.json
+/NetworkChecks.xml

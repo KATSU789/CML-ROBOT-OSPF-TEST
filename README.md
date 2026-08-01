@@ -19,6 +19,8 @@
   - 実行に必要な `robotframework==7.4.2` と `netmiko==4.7.0` を指定しています。
 - `devices.toml.example`
   - 接続先を記述するインベントリのひな形です。ユーザー名とパスワードはプレースホルダーであり、実際の認証情報は含みません。
+- `.gitignore`
+  - 認証情報を含む `devices.toml`、置換済みの作業用CML YAML、仮想環境、実行時の生成物をGit管理から除外します。
 - `part06-python-robot-repro.cml.yaml`
   - CMLへインポートできるR1〜R4の再現トポロジです。System Bridge、管理スイッチ、OSPFダイヤモンド、固定showの判定に必要な内部設定を含みます。
 - `part06-topology.drawio`
@@ -111,11 +113,10 @@ cp devices.toml.example devices.toml
 
 ## Robot Framework の dry-run
 
-`ospf_normalcy_python.robot` の `INVENTORY` 既定値は、この公開フォルダ外のパスを指します。このフォルダ内の `devices.toml` を使うため、実行時に `INVENTORY` を上書きします。
+`ospf_normalcy_python.robot` の `INVENTORY` 既定値は、このフォルダ内の `devices.toml` です。別のインベントリを使う場合だけ、実行時に `--variable INVENTORY:<パス>` で上書きします。
 
 ```bash
 .venv/bin/robot --dryrun \
-  --variable INVENTORY:${PWD}/devices.toml \
   --outputdir results \
   ospf_normalcy_python.robot
 ```
@@ -138,7 +139,6 @@ dry-runでは、Python Libraryの読み込み、Keyword名、引数、Robot Fram
 
 ```bash
 .venv/bin/robot \
-  --variable INVENTORY:${PWD}/devices.toml \
   --outputdir results \
   ospf_normalcy_python.robot
 ```
@@ -149,7 +149,6 @@ dry-runでは、Python Libraryの読み込み、Keyword名、引数、Robot Fram
 NW_USER="<テスト環境のユーザー名>" \
 NW_PASS="<テスト環境のパスワード>" \
   .venv/bin/robot \
-  --variable INVENTORY:${PWD}/devices.toml \
   --outputdir results \
   ospf_normalcy_python.robot
 ```

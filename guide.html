@@ -421,6 +421,7 @@
 
       <div class="tree" aria-label="ファイル構成">
 Git/<br>
+├── .gitignore<br>
 ├── README.md<br>
 ├── guide.html<br>
 ├── part06-python-robot-repro.cml.yaml<br>
@@ -611,7 +612,6 @@ host = "192.168.10.141"</pre>
           <h3>Robot Framework dry-run</h3>
           <p>Libraryの読み込み、Keyword名、引数、Robot構文を確認します。Python Keywordの判定は実行しません。</p>
           <pre>.venv/bin/robot --dryrun \
-  --variable INVENTORY:${PWD}/devices.toml \
   --outputdir results \
   ospf_normalcy_python.robot</pre>
         </div>
@@ -632,7 +632,6 @@ host = "192.168.10.141"</pre>
         <pre>NW_USER="&lt;テスト環境のユーザー名&gt;" \
 NW_PASS="&lt;テスト環境のパスワード&gt;" \
   .venv/bin/robot \
-  --variable INVENTORY:${PWD}/devices.toml \
   --outputdir results \
   ospf_normalcy_python.robot</pre>
         <p>例外がなければTest CaseはPASS、期待条件に一致しなければFAILになります。結果は <code>results/</code> に生成されます。</p>
